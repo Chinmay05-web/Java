@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Largest Number</title>
+</head>
+<body>
+
+  <h2>Find Largest Number</h2>
+  <label for="numberInput">Enter the array</label>
+  <input
+    type="text"
+    id="numbersInput"
+    placeholder="Enter numbers: 12, 45, 3, 89, 27"
+  >
+  <br><br>
+  <button onclick="findLargestNumber()">Find Largest</button>
+
+  <p id="result"></p>
+
+  <script>
+    function findLargest(numbers) {
+      let max = numbers[0];
+
+      for (const n of numbers) {
+        if (n > max) {
+          max = n;
+        }
+      }
+
+      return max;
+    }
+
+    function findLargestNumber() {
+      const input = document.getElementById("numbersInput").value;
+
+      const numbers = input
+        .split(",")
+        .map(Number);
+
+      const largest = findLargest(numbers);
+
+      document.getElementById("result").textContent =
+        "Largest number: " + largest;
+    }
+  </script>
+
+</body>
+</html>
